@@ -94,8 +94,6 @@ Ensure that all three virtual machines can communicate over the lab network. TCP
 
 Verify connectivity before proceeding with log forwarding.
 
-Download Splunk components from the [official Splunk downloads page](https://www.splunk.com/en_us/download.html).
-
 ### 3.4 Data sources
 
 | Endpoint | Log sources | Index |
@@ -129,7 +127,7 @@ The receiving port must be enabled before the Universal Forwarders can deliver e
 
 **Evidence**
 
-![Splunk receiving port 9997](../00-screenshots/02-splunk-receiving-port-9997.png)
+![Splunk receiving port 9997](../screenshots/installation-and-prerequisites/02-splunk-receiving-port-9997.png)
 
 ## 5. Configure the Windows Universal Forwarder
 
@@ -147,9 +145,9 @@ The service should be running before forwarding is tested.
 
 **Evidence**
 
-![Windows forwarder installed](../00-screenshots/03-windows-forwarder-installed.png)
+![Windows forwarder installed](../screenshots/installation-and-prerequisites/03-windows-forwarder-installed.png)
 
-![Windows forwarder service running](../00-screenshots/04-forwarder-service-running.png)
+![Windows forwarder service running](../screenshots/installation-and-prerequisites//04-forwarder-service-running.png)
 
 ### 5.2 Configure the forwarding destination
 
@@ -177,7 +175,7 @@ Use the actual installation path if it differs from the default.
 
 **Evidence**
 
-![Windows outputs.conf](../00-screenshots/24-windows-outputs-conf.png)
+![Windows outputs.conf](../screenshots/installation-and-prerequisites//24-windows-outputs-conf.png)
 
 ### 5.3 Configure Windows event collection
 
@@ -212,7 +210,7 @@ After changing the configuration, restart the forwarder if required and verify t
 
 **Evidence**
 
-![Windows inputs.conf](../00-screenshots/25-windows-inputs-conf.png)
+![Windows inputs.conf](../screenshots/installation-and-prerequisites//25-windows-inputs-conf.png)
 
 ### 5.4 Verify connectivity and logon auditing
 
@@ -252,9 +250,9 @@ Run the verification command again after making changes.
 
 **Evidence**
 
-![TCP connectivity verified](../00-screenshots/05-tcp-connectivity-verified.png)
+![TCP connectivity verified](../screenshots/installation-and-prerequisites//05-tcp-connectivity-verified.png)
 
-![Windows logon auditing status](../00-screenshots/26-windows-logon-auditing-status.png)
+![Windows logon auditing status](../screenshots/installation-and-prerequisites//26-windows-logon-auditing-status.png)
 
 ## 6. Configure the Kali Linux Universal Forwarder
 
@@ -294,13 +292,13 @@ sudo /opt/splunkforwarder/bin/splunk enable boot-start
 
 **Evidence**
 
-![Kali Universal Forwarder installation](../00-screenshots/06-kali-universal-forwarder-installation.png)
+![Kali Universal Forwarder installation](../screenshots/installation-and-prerequisites//06-kali-universal-forwarder-installation.png)
 
-![Kali forwarder initial setup](../00-screenshots/07-kali-forwarder-initial-setup.png)
+![Kali forwarder initial setup](../screenshots/installation-and-prerequisites//07-kali-forwarder-initial-setup.png)
 
-![Kali forwarder startup](../00-screenshots/08-kali-forwarder-startup.png)
+![Kali forwarder startup](../screenshots/installation-and-prerequisites//08-kali-forwarder-startup.png)
 
-![Kali forwarder status](../00-screenshots/09-kali-forwarder-status.png)
+![Kali forwarder status](../screenshots/installation-and-prerequisites//09-kali-forwarder-status.png)
 
 ### 6.2 Configure the forwarding destination
 
@@ -320,9 +318,9 @@ The destination should be `192.168.29.10:9997`.
 
 **Evidence**
 
-![Kali forwarding destination](../00-screenshots/10-kali-forwarding-destination.png)
+![Kali forwarding destination](../screenshots/installation-and-prerequisites//10-kali-forwarding-destination.png)
 
-![Kali active forwarding destination](../00-screenshots/21-kali-active-forward-destination.png)
+![Kali active forwarding destination](../screenshots/installation-and-prerequisites//21-kali-active-forward-destination.png)
 
 ### 6.3 Verify Linux logging
 
@@ -374,17 +372,17 @@ Verify that the configured files exist and that events are reaching Splunk.
 
 **Evidence**
 
-![Kali rsyslog installation](../00-screenshots/11-kali-rsyslog-installation.png)
+![Kali rsyslog installation](../screenshots/installation-and-prerequisites//11-kali-rsyslog-installation.png)
 
-![Kali log files verified](../00-screenshots/12-kali-linux-log-files-verified.png)
+![Kali log files verified](../screenshots/installation-and-prerequisites//12-kali-linux-log-files-verified.png)
 
-![Kali rsyslog service status](../00-screenshots/13-kali-rsyslog-service-status.png)
+![Kali rsyslog service status](../screenshots/installation-and-prerequisites//13-kali-rsyslog-service-status.png)
 
-![Kali inputs.conf](../00-screenshots/15-kali-inputs-conf.png)
+![Kali inputs.conf](../screenshots/installation-and-prerequisites//15-kali-inputs-conf.png)
 
-![Kali forwarder restart](../00-screenshots/16-kali-forwarder-restart.png)
+![Kali forwarder restart](../screenshots/installation-and-prerequisites//16-kali-forwarder-restart.png)
 
-![Kali forwarder running](../00-screenshots/17-kali-forwarder-running.png)
+![Kali forwarder running](../screenshots/installation-and-prerequisites//17-kali-forwarder-running.png)
 
 ## 7. Validate Log Ingestion
 
@@ -406,9 +404,9 @@ If the event appears, the test message has reached Splunk and is searchable.
 
 **Evidence**
 
-![Kali test log generated](../00-screenshots/18-kali-test-log-generated.png)
+![Kali test log generated](../screenshots/installation-and-prerequisites/18-kali-test-log-generated.png)
 
-![Kali test event in Splunk](../00-screenshots/19-kali-test-event-in-splunk.png)
+![Kali test event in Splunk](../screenshots/installation-and-prerequisites/19-kali-test-event-in-splunk.png)
 
 ### 7.2 Inspect event distribution
 
@@ -429,7 +427,7 @@ The expected hostname is `computer02`. If the indexed `host` field differs, use 
 
 **Evidence**
 
-![Windows and Kali log ingestion summary](../00-screenshots/20-windows-kali-log-ingestion-summary.png)
+![Windows and Kali log ingestion summary](../screenshots/installation-and-prerequisites/20-windows-kali-log-ingestion-summary.png)
 
 ### 7.3 Troubleshoot missing events
 
@@ -463,11 +461,11 @@ The dashboard is intended for initial monitoring and visibility. It does not, by
 
 **Evidence**
 
-![SOC dashboard created](../00-screenshots/22-soc-dashboard-created.png)
+![SOC dashboard created](../screenshots/installation-and-prerequisites/22-soc-dashboard-created.png)
 
 *Figure 8.1: Overall SOC dashboard created in Splunk Enterprise.*
 
-![SOC dashboard overview](../00-screenshots/23-soc-dashboard-overview.png)
+![SOC dashboard overview](../screenshots/installation-and-prerequisites/23-soc-dashboard-overview.png)
 
 *Figure 8.2: Dashboard overview showing the visualizations configured for the lab's collected telemetry.*
 
